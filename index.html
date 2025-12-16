@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Memory Game Final</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Victory Modal -->
+  <div id="victory-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+    <div class="modal-content">
+      <h2 id="victory-title">🎉 Victory! 🎉</h2>
+      <p>You won jeet gye tum😁 <span id="final-time">0</span>s left!</p>
+
+      <div id="achievements" class="achievements hidden">
+        <h3>Achievements unlocked</h3>
+        <ul id="achievements-list"></ul>
+      </div>
+
+      <div id="leaderboard" class="leaderboard hidden" aria-live="polite">
+        <h3>Top Scores</h3>
+        <ol id="leaderboard-list"></ol>
+      </div>
+
+      <div class="modal-actions">
+        <button onclick="restartGame()">Play Again</button>
+        <button onclick="closeVictory()" class="secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Modal -->
+  <div id="game-over-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="lose-title">
+    <div class="modal-content lose-content">
+      <h2 id="lose-title" style="color: #ff5e62">💀 Game Over Haar gye tum💀</h2>
+      <p>Time is up!</p>
+      <button onclick="restartGame()" style="background: #ff5e62">Try Again</button>
+    </div>
+  </div>
+
+  <h1>🧠 Memory Master</h1>
+
+  <div class="full-screen-wrapper">
+    <div class="left-half">
+      <div class="control-panel">
+        <div class="stats">
+          <div class="stat-box">
+            <span class="label">Time Left</span>
+            <span id="timer" class="value">0s</span>
+          </div>
+          <div class="stat-box">
+            <span class="label">Flips</span>
+            <span id="flip-counter" class="value">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="label">Best</span>
+            <span id="best-score" class="value">-</span>
+          </div>
+        </div>
+
+        <div class="timer-bar-wrap" aria-hidden="true">
+          <div id="timer-bar"><div id="timer-bar-fill"></div></div>
+        </div>
+
+        <div class="difficulty-selector">
+          <p>Difficulty Level:</p>
+          <div class="btn-group" role="tablist" aria-label="Difficulty">
+            <button id="btn-easy" data-diff="easy">Easy</button>
+            <button id="btn-normal" data-diff="normal" class="active-mode" aria-selected="true">Normal</button>
+            <button id="btn-hard" data-diff="hard">Hard</button>
+          </div>
+        </div>
+
+        <div class="options-row">
+          <button id="daily-btn" title="Play today's challenge">Daily</button>
+          <button id="sound-toggle" title="Toggle sound">🔊</button>
+        </div>
+
+        <div class="themes-row">
+          <p>Card Theme:</p>
+          <div class="btn-group small">
+            <button class="theme-btn active-theme" data-theme="fruits">Fruits</button>
+            <button class="theme-btn" data-theme="animals">Animals</button>
+            <button class="theme-btn" data-theme="sports">Sports</button>
+          </div>
+        </div>
+
+        <div class="ui-themes-row">
+          <p>UI Theme:</p>
+          <div class="btn-group small">
+            <button class="ui-btn active-ui" data-ui="default">Default</button>
+            <button class="ui-btn" data-ui="neon">Neon</button>
+            <button class="ui-btn" data-ui="pink">Pink</button>
+          </div>
+        </div>
+
+        <button id="refresh-btn">Restart Game</button>
+      </div>
+    </div>
+
+    <div class="right-half">
+      <div class="container">
+        <div class="game-board" id="game-board" aria-live="polite" aria-label="Memory board"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="confetti-container"></div>
+  <img src="bg.jpg" class="background-image" alt="background" onerror="this.style.display='none'"/>
+
+  <script src="script.js"></script>
+</body>
+</html>
